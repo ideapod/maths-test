@@ -1,0 +1,19 @@
+# Dependencies
+frontend/node_modules/
+
+# Build output
+frontend/dist/
+
+# Terraform state & local files
+infra/.terraform/
+infra/.terraform.lock.hcl
+*.tfstate
+*.tfstate.backup
+.terraform.tfvars
+
+# Environment
+.env
+.deploy.env
+
+# OS
+.DS_Store
