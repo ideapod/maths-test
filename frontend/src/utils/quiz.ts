@@ -25,16 +25,22 @@ function generateDistractors(answer: number): number[] {
 }
 
 export function generateQuestions(count: number): Question[] {
-  // Build all possible pairs and pick `count` of them randomly
-  const all: [number, number][] = [];
-  for (let a = 1; a <= 12; a++) {
-    for (let b = 1; b <= 12; b++) {
-      all.push([a, b]);
-    }
-  }
-  const selected = shuffle(all).slice(0, count);
+  // Stratified: each times table (1–12) gets at least floor(count/12) questions,
+  // with the remainder distributed one-per-table at random. This guarantees every
+  // table appears rather than being skipped by chance in a naive random draw.
+  const base = Math.floor(count / 12);
+  const extra = count - base * 12;
 
-  return selected.map(([a, b]) => {
+  const tables = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  const pairs: [number, number][] = [];
+
+  tables.forEach((a, i) => {
+    const take = base + (i < extra ? 1 : 0);
+    const bs = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+    for (let j = 0; j < take; j++) pairs.push([a, bs[j]]);
+  });
+
+  return shuffle(pairs).map(([a, b]) => {
     const answer = a * b;
     const distractors = generateDistractors(answer);
     const choices = shuffle([answer, ...distractors]);

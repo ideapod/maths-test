@@ -8,7 +8,7 @@ import ResultsPage from './pages/ResultsPage';
 
 type Screen = 'home' | 'setup' | 'test' | 'results';
 
-const QUESTION_COUNT = 20;
+const QUESTION_COUNT = 25;
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>('home');
