@@ -6,13 +6,13 @@ interface Props {
 }
 
 const PRESETS = [
-  { label: '3 min', seconds: 180 },
-  { label: '5 min', seconds: 300 },
-  { label: '10 min', seconds: 600 },
+  { label: '30 sec', seconds: 30 },
+  { label: '1 min', seconds: 60 },
+  { label: '1:30', seconds: 90 },
 ];
 
 export default function SetupPage({ onConfirm, onBack }: Props) {
-  const [minutes, setMinutes] = useState(5);
+  const [minutes, setMinutes] = useState(1);
   const [seconds, setSeconds] = useState(0);
 
   const totalSeconds = minutes * 60 + seconds;
